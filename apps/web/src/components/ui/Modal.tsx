@@ -1,0 +1,94 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { X } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Button } from './Button';
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={onClose} />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            className="glass relative max-h-[90vh] w-full max-w-lg overflow-y-auto border-white/15 bg-slate-900/95 p-6"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+          >
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <h2 className="text-lg font-semibold text-white">{title}</h2>
+                {description && <p className="mt-1 text-sm text-slate-400">{description}</p>}
+              </div>
+              <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+                <X size={16} />
+              </Button>
+            </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
+/** A button that opens a modal; `children` receives a `close` callback (e.g. for forms). */
+export function ModalButton({
+  label,
+  icon,
+  title,
+  description,
+  variant = 'primary',
+  children,
+}: {
+  label: string;
+  icon?: ReactNode;
+  title: string;
+  description?: string;
+  variant?: 'primary' | 'secondary';
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button variant={variant} onClick={() => setOpen(true)}>
+        {icon}
+        {label}
+      </Button>
+      <Modal open={open} onClose={close} title={title} description={description}>
+        {children(close)}
+      </Modal>
+    </>
+  );
+}
