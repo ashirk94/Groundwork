@@ -19,6 +19,7 @@ export function createHttpClient(baseUrl: string): ApiClient {
     list: (c) => request(`/${c}`),
     create: (c, input) => request(`/${c}`, { method: 'POST', body: JSON.stringify(input) }),
     update: (c, id, patch) => request(`/${c}/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+    replace: (c, id, input) => request(`/${c}/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
     remove: (c, id) => request(`/${c}/${id}`, { method: 'DELETE' }),
     reset: () => request('/demo/reset', { method: 'POST' }),
   };

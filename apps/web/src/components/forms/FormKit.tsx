@@ -68,14 +68,25 @@ export function FormGrid({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{children}</div>;
 }
 
-export function FormActions({ onCancel, pending, submitLabel = 'Save' }: { onCancel: () => void; pending?: boolean; submitLabel?: string }) {
+export function FormActions({
+  onCancel,
+  pending,
+  submitLabel = 'Save',
+  editing,
+}: {
+  onCancel: () => void;
+  pending?: boolean;
+  submitLabel?: string;
+  /** Editing an existing entry: the button says "Save changes" whatever `submitLabel` is. */
+  editing?: boolean;
+}) {
   return (
     <div className="mt-6 flex justify-end gap-2">
       <Button variant="ghost" onClick={onCancel}>
         Cancel
       </Button>
       <Button type="submit" disabled={pending}>
-        {pending ? 'Saving…' : submitLabel}
+        {pending ? 'Saving…' : editing ? 'Save changes' : submitLabel}
       </Button>
     </div>
   );

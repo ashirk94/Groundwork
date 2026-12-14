@@ -105,14 +105,14 @@ export function ProgressDashboard() {
         description="The work behind your job search: hours coding, building and networking, week by week."
         actions={
           <>
-            <ModalButton label="Log coding" variant="secondary" icon={<Plus size={15} />} title="Log a coding challenge">
+            <ModalButton label="Log challenge problem" variant="secondary" icon={<Plus size={15} />} title="Log a coding challenge problem">
               {(close) => <ChallengeForm onDone={close} />}
             </ModalButton>
-            <ModalButton label="Log project time" variant="secondary" icon={<Plus size={15} />} title="Log time on a project">
-              {(close) => <ProjectSessionForm onDone={close} />}
-            </ModalButton>
-            <ModalButton label="Log LinkedIn" icon={<Plus size={15} />} title="Log LinkedIn messages">
+            <ModalButton label="Log LinkedIn messages" variant="secondary" icon={<Plus size={15} />} title="Log LinkedIn messages">
               {(close) => <LinkedInForm onDone={close} />}
+            </ModalButton>
+            <ModalButton label="Log project time" icon={<Plus size={15} />} title="Log time on a project">
+              {(close) => <ProjectSessionForm onDone={close} />}
             </ModalButton>
           </>
         }

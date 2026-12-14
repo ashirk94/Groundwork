@@ -8,7 +8,7 @@ import { CertificationForm } from '@/components/forms/PortfolioForms';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/ListRow';
-import { ModalButton } from '@/components/ui/Modal';
+import { EditButton, ModalButton } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Segmented } from '@/components/ui/Segmented';
 import { StatCard } from '@/components/ui/StatCard';
@@ -109,11 +109,14 @@ export function CertificationsPage() {
                       )}
                     </div>
                   </div>
+                  <EditButton title="Edit certification" label={`Edit ${c.name}`}>
+                    {(close) => <CertificationForm initial={c} onDone={close} />}
+                  </EditButton>
                   <Button
                     variant="danger"
                     size="icon"
                     aria-label={`Delete ${c.name}`}
-                    className="opacity-0 group-hover:opacity-100"
+                    className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                     onClick={() => confirm(`Delete "${c.name}"?`) && remove.mutate(c.id)}
                   >
                     <Trash2 size={14} />

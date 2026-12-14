@@ -16,6 +16,16 @@ export function useCreate<C extends CollectionName>(c: C) {
   });
 }
 
+/** Creates a record, or overwrites an existing one when `id` is given. Forms use it for both. */
+export function useSave<C extends CollectionName>(c: C) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: EntityInput<C> }) => (id ? api.replace(c, id, input) : api.create(c, input)),
+    // Other pages show related data (a time entry shows its project's name), so refresh everything.
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['collection'] }),
+  });
+}
+
 export function useRemove<C extends CollectionName>(c: C) {
   const qc = useQueryClient();
   return useMutation({

@@ -123,6 +123,7 @@ export function NetworkingPage() {
                       <Badge><Handshake size={11} /> {e.contactsMade}</Badge>
                     </div>
                   }
+                  edit={{ title: 'Edit networking event', form: (close) => <EventForm initial={e} onDone={close} /> }}
                   onDelete={() => removeEvent.mutate(e.id)}
                 />
               ))}
@@ -134,6 +135,7 @@ export function NetworkingPage() {
                   title={`${l.messagesSent} message${l.messagesSent === 1 ? '' : 's'} sent`}
                   meta={`${formatDate(l.date)}${l.notes ? ` · ${l.notes}` : ''}`}
                   right={<Badge><Reply size={11} /> {l.repliesReceived} replies</Badge>}
+                  edit={{ title: 'Edit LinkedIn messages', form: (close) => <LinkedInForm initial={l} onDone={close} /> }}
                   onDelete={() => removeLinkedIn.mutate(l.id)}
                 />
               ))}
@@ -145,6 +147,7 @@ export function NetworkingPage() {
                   title={`${i.contactName}${i.role ? ` · ${i.role}` : ''} @ ${i.company}`}
                   meta={`${formatDate(i.date)}${i.notes ? ` · ${i.notes}` : ''}`}
                   right={<Badge><Clock size={11} /> {formatMinutes(i.minutes)}</Badge>}
+                  edit={{ title: 'Edit video call introduction', form: (close) => <IntroForm initial={i} onDone={close} /> }}
                   onDelete={() => removeIntro.mutate(i.id)}
                 />
               ))}

@@ -57,6 +57,16 @@ app.post('/api/:collection', async (req, res) => {
   res.status(201).json(await repo.create(c, parsed.data));
 });
 
+app.put('/api/:collection/:id', async (req, res) => {
+  const c = collectionParam(req, res);
+  if (!c) return;
+  const parsed = inputSchemaFor(c).safeParse(req.body);
+  if (!parsed.success) return validationError(res, parsed.error);
+  const replaced = await repo.replace(c, req.params.id, parsed.data);
+  if (replaced) res.json(replaced);
+  else res.status(404).json({ error: 'Not found' });
+});
+
 app.patch('/api/:collection/:id', async (req, res) => {
   const c = collectionParam(req, res);
   if (!c) return;

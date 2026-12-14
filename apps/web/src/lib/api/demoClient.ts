@@ -65,6 +65,14 @@ export function createDemoClient(): ApiClient {
       return structuredClone(updated);
     },
 
+    async replace(c, id, input) {
+      await wait();
+      if (!rows(c).some((r) => r.id === id)) throw new Error(`No ${c} record with id ${id}`);
+      const replaced = { ...inputSchemaFor(c).parse(input), id } as Entity<typeof c>;
+      commit(c, rows(c).map((r) => (r.id === id ? replaced : r)));
+      return structuredClone(replaced);
+    },
+
     async remove(c, id) {
       await wait();
       commit(c, rows(c).filter((r) => r.id !== id));

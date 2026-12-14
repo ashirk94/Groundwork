@@ -9,6 +9,8 @@ export interface Repository {
   get<C extends CollectionName>(collection: C, id: string): Promise<Entity<C> | undefined>;
   create<C extends CollectionName>(collection: C, input: EntityInput<C>): Promise<Entity<C>>;
   update<C extends CollectionName>(collection: C, id: string, patch: Partial<EntityInput<C>>): Promise<Entity<C> | undefined>;
+  /** Overwrite a whole record, keeping its id. */
+  replace<C extends CollectionName>(collection: C, id: string, input: EntityInput<C>): Promise<Entity<C> | undefined>;
   remove<C extends CollectionName>(collection: C, id: string): Promise<boolean>;
   reset(): Promise<void>;
 }

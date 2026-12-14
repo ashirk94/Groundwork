@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ACCENTS, accentSchema, isoDate, PROJECT_STATUS_LABELS, PROJECT_STATUSES, todayISO } from '@groundwork/shared';
+import { ACCENTS, accentSchema, isoDate, PROJECT_STATUS_LABELS, PROJECT_STATUSES, todayISO, type Entity } from '@groundwork/shared';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { useCollection, useCreate } from '@/lib/hooks';
+import { useCollection, useSave } from '@/lib/hooks';
 import { ACCENT, cn, emptyToUndefined, splitList } from '@/lib/utils';
 import { CheckboxField, FormActions, FormGrid, full, SelectField, TextAreaField, TextField, toOptions } from './FormKit';
 
@@ -21,11 +21,19 @@ const projectFormSchema = z.object({
   startDate: isoDate,
 });
 
-export function ProjectForm({ onDone }: { onDone: () => void }) {
-  const create = useCreate('projects');
+export function ProjectForm({ onDone, initial }: { onDone: () => void; initial?: Entity<'projects'> }) {
+  const save = useSave('projects');
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<z.infer<typeof projectFormSchema>>({
     resolver: zodResolver(projectFormSchema),
-    defaultValues: {
+    defaultValues: initial
+      ? {
+          ...initial,
+          description: initial.description ?? '',
+          techStack: initial.techStack.join(', '),
+          repoUrl: initial.repoUrl ?? '',
+          liveUrl: initial.liveUrl ?? '',
+        }
+      : {
       title: '', summary: '', description: '', techStack: '', status: 'in_progress', featured: true,
       accent: 'indigo', repoUrl: '', liveUrl: '', startDate: todayISO(),
     },
@@ -33,12 +41,15 @@ export function ProjectForm({ onDone }: { onDone: () => void }) {
   const accent = watch('accent');
 
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({
-      ...v,
-      description: emptyToUndefined(v.description),
-      techStack: splitList(v.techStack),
-      repoUrl: emptyToUndefined(v.repoUrl),
-      liveUrl: emptyToUndefined(v.liveUrl),
+    await save.mutateAsync({
+      id: initial?.id,
+      input: {
+        ...v,
+        description: emptyToUndefined(v.description),
+        techStack: splitList(v.techStack),
+        repoUrl: emptyToUndefined(v.repoUrl),
+        liveUrl: emptyToUndefined(v.liveUrl),
+      },
     });
     onDone();
   });
@@ -74,7 +85,7 @@ export function ProjectForm({ onDone }: { onDone: () => void }) {
         </div>
         <CheckboxField label="Feature in the portfolio carousel" {...register('featured')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Add project" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Add project" editing={!!initial} />
     </form>
   );
 }
@@ -88,15 +99,17 @@ const sessionSchema = z.object({
   notes: z.string(),
 });
 
-export function ProjectSessionForm({ onDone, projectId }: { onDone: () => void; projectId?: string }) {
-  const create = useCreate('projectSessions');
+export function ProjectSessionForm({ onDone, projectId, initial }: { onDone: () => void; projectId?: string; initial?: Entity<'projectSessions'> }) {
+  const save = useSave('projectSessions');
   const { data: projects = [] } = useCollection('projects');
   const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof sessionSchema>>({
     resolver: zodResolver(sessionSchema),
-    defaultValues: { projectId: projectId ?? projects.find((p) => p.status === 'in_progress')?.id ?? projects[0]?.id ?? '', date: todayISO(), minutes: 60, notes: '' },
+    defaultValues: initial
+      ? { ...initial, notes: initial.notes ?? '' }
+      : { projectId: projectId ?? projects.find((p) => p.status === 'in_progress')?.id ?? projects[0]?.id ?? '', date: todayISO(), minutes: 60, notes: '' },
   });
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({ ...v, notes: emptyToUndefined(v.notes) });
+    await save.mutateAsync({ id: initial?.id, input: { ...v, notes: emptyToUndefined(v.notes) } });
     onDone();
   });
 
@@ -118,7 +131,7 @@ export function ProjectSessionForm({ onDone, projectId }: { onDone: () => void; 
         <TextField label="Time spent (minutes)" type="number" min={1} step={5} error={errors.minutes?.message} {...register('minutes', { valueAsNumber: true })} autoFocus />
         <TextAreaField label="What did you work on?" wrapperClassName={full} {...register('notes')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Log time" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Log time" editing={!!initial} />
     </form>
   );
 }

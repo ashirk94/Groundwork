@@ -141,6 +141,7 @@ export function CodingPage() {
                     <span className="w-14 text-right text-xs text-slate-400 tabular-nums">{formatMinutes(c.minutes)}</span>
                   </div>
                 }
+                edit={{ title: 'Edit coding challenge', form: (close) => <ChallengeForm initial={c} onDone={close} /> }}
                 onDelete={() => remove.mutate(c.id)}
               />
             ))}

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { X } from 'lucide-react';
+import { Pencil, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 import { createPortal } from 'react-dom';
 import { Button } from './Button';
 
@@ -87,6 +88,41 @@ export function ModalButton({
         {label}
       </Button>
       <Modal open={open} onClose={close} title={title} description={description}>
+        {children(close)}
+      </Modal>
+    </>
+  );
+}
+
+/** A small pencil button that opens an edit form in a modal. Shown on hover, like the delete button. */
+export function EditButton({
+  title,
+  label = 'Edit',
+  className,
+  children,
+}: {
+  title: string;
+  label?: string;
+  className?: string;
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={label}
+        className={cn('opacity-0 group-hover:opacity-100 focus-visible:opacity-100', className)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(true);
+        }}
+      >
+        <Pencil size={14} />
+      </Button>
+      <Modal open={open} onClose={close} title={title}>
         {children(close)}
       </Modal>
     </>

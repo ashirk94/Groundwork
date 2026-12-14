@@ -36,6 +36,13 @@ export class InMemoryRepository implements Repository {
     return updated;
   }
 
+  async replace<C extends CollectionName>(c: C, id: string, input: EntityInput<C>) {
+    if (!(await this.get(c, id))) return undefined;
+    const replaced = { ...input, id } as Entity<C>;
+    this.set(c, this.rows(c).map((r) => (r.id === id ? replaced : r)));
+    return replaced;
+  }
+
   async remove<C extends CollectionName>(c: C, id: string) {
     const before = this.rows(c).length;
     this.set(c, this.rows(c).filter((r) => r.id !== id));

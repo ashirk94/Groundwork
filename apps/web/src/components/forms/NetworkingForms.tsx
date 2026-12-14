@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EVENT_TYPE_LABELS, EVENT_TYPES, isoDate, todayISO } from '@groundwork/shared';
+import { EVENT_TYPE_LABELS, EVENT_TYPES, isoDate, todayISO, type Entity } from '@groundwork/shared';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { useCreate } from '@/lib/hooks';
+import { useSave } from '@/lib/hooks';
 import { emptyToUndefined } from '@/lib/utils';
 import { FormActions, FormGrid, full, SelectField, TextAreaField, TextField, toOptions } from './FormKit';
 
@@ -21,14 +21,16 @@ const eventSchema = z.object({
   notes: z.string(),
 });
 
-export function EventForm({ onDone }: { onDone: () => void }) {
-  const create = useCreate('events');
+export function EventForm({ onDone, initial }: { onDone: () => void; initial?: Entity<'events'> }) {
+  const save = useSave('events');
   const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof eventSchema>>({
     resolver: zodResolver(eventSchema),
-    defaultValues: { name: '', type: 'meetup', date: todayISO(), minutes: 120, location: '', contactsMade: 0, notes: '' },
+    defaultValues: initial
+      ? { ...initial, location: initial.location ?? '', notes: initial.notes ?? '' }
+      : { name: '', type: 'meetup', date: todayISO(), minutes: 120, location: '', contactsMade: 0, notes: '' },
   });
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({ ...v, location: emptyToUndefined(v.location), notes: emptyToUndefined(v.notes) });
+    await save.mutateAsync({ id: initial?.id, input: { ...v, location: emptyToUndefined(v.location), notes: emptyToUndefined(v.notes) } });
     onDone();
   });
   return (
@@ -42,7 +44,7 @@ export function EventForm({ onDone }: { onDone: () => void }) {
         <TextField label="Location" placeholder="Online, or venue name" wrapperClassName={full} {...register('location')} />
         <TextAreaField label="Notes" placeholder="Who did you meet? Any follow-ups?" wrapperClassName={full} {...register('notes')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Log event" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Log event" editing={!!initial} />
     </form>
   );
 }
@@ -56,14 +58,14 @@ const linkedInSchema = z.object({
   notes: z.string(),
 });
 
-export function LinkedInForm({ onDone }: { onDone: () => void }) {
-  const create = useCreate('linkedin');
+export function LinkedInForm({ onDone, initial }: { onDone: () => void; initial?: Entity<'linkedin'> }) {
+  const save = useSave('linkedin');
   const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof linkedInSchema>>({
     resolver: zodResolver(linkedInSchema),
-    defaultValues: { date: todayISO(), messagesSent: 3, repliesReceived: 0, notes: '' },
+    defaultValues: initial ? { ...initial, notes: initial.notes ?? '' } : { date: todayISO(), messagesSent: 3, repliesReceived: 0, notes: '' },
   });
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({ ...v, notes: emptyToUndefined(v.notes) });
+    await save.mutateAsync({ id: initial?.id, input: { ...v, notes: emptyToUndefined(v.notes) } });
     onDone();
   });
   return (
@@ -74,7 +76,7 @@ export function LinkedInForm({ onDone }: { onDone: () => void }) {
         <TextField label="Replies received" type="number" min={0} error={errors.repliesReceived?.message} {...register('repliesReceived', { valueAsNumber: true })} />
         <TextAreaField label="Notes" placeholder="Who did you reach out to?" wrapperClassName={full} {...register('notes')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Log messages" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Log messages" editing={!!initial} />
     </form>
   );
 }
@@ -90,14 +92,16 @@ const introSchema = z.object({
   notes: z.string(),
 });
 
-export function IntroForm({ onDone }: { onDone: () => void }) {
-  const create = useCreate('intros');
+export function IntroForm({ onDone, initial }: { onDone: () => void; initial?: Entity<'intros'> }) {
+  const save = useSave('intros');
   const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof introSchema>>({
     resolver: zodResolver(introSchema),
-    defaultValues: { contactName: '', role: '', company: '', date: todayISO(), minutes: 30, notes: '' },
+    defaultValues: initial
+      ? { ...initial, role: initial.role ?? '', notes: initial.notes ?? '' }
+      : { contactName: '', role: '', company: '', date: todayISO(), minutes: 30, notes: '' },
   });
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({ ...v, role: emptyToUndefined(v.role), notes: emptyToUndefined(v.notes) });
+    await save.mutateAsync({ id: initial?.id, input: { ...v, role: emptyToUndefined(v.role), notes: emptyToUndefined(v.notes) } });
     onDone();
   });
   return (
@@ -110,7 +114,7 @@ export function IntroForm({ onDone }: { onDone: () => void }) {
         <TextField label="Call length (minutes)" type="number" min={1} error={errors.minutes?.message} {...register('minutes', { valueAsNumber: true })} />
         <TextAreaField label="Notes" placeholder="Advice, next steps, referrals…" wrapperClassName={full} {...register('notes')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Log intro call" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Log intro call" editing={!!initial} />
     </form>
   );
 }

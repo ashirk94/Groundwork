@@ -10,7 +10,7 @@ import { Badge, Chip } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
 import { EmptyState, IconBubble, ListRow } from '@/components/ui/ListRow';
-import { ModalButton } from '@/components/ui/Modal';
+import { EditButton, ModalButton } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatCard } from '@/components/ui/StatCard';
 import { useCollection, useRemove } from '@/lib/hooks';
@@ -114,15 +114,20 @@ export function ProjectsPage() {
                         {PROJECT_STATUS_LABELS[p.status]} · {formatMinutes(s.minutesByProject.get(p.id) ?? 0)} logged
                       </div>
                     </div>
-                    <Button
-                      variant="danger"
-                      size="icon"
-                      aria-label={`Delete ${p.title}`}
-                      className="opacity-0 group-hover:opacity-100"
-                      onClick={() => confirm(`Delete "${p.title}" and its time entries?`) && removeProject.mutate(p.id)}
-                    >
-                      <Trash2 size={14} />
-                    </Button>
+                    <div className="flex shrink-0">
+                      <EditButton title="Edit project" label={`Edit ${p.title}`}>
+                        {(close) => <ProjectForm initial={p} onDone={close} />}
+                      </EditButton>
+                      <Button
+                        variant="danger"
+                        size="icon"
+                        aria-label={`Delete ${p.title}`}
+                        className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                        onClick={() => confirm(`Delete "${p.title}" and its time entries?`) && removeProject.mutate(p.id)}
+                      >
+                        <Trash2 size={14} />
+                      </Button>
+                    </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1">
                     {p.techStack.slice(0, 4).map((t) => (
@@ -153,6 +158,7 @@ export function ProjectsPage() {
                     title={p?.title ?? 'Unknown project'}
                     meta={`${formatDate(ps.date)}${ps.notes ? ` · ${ps.notes}` : ''}`}
                     right={<span className="text-xs text-slate-300 tabular-nums">{formatMinutes(ps.minutes)}</span>}
+                    edit={{ title: 'Edit time entry', form: (close) => <ProjectSessionForm initial={ps} onDone={close} /> }}
                     onDelete={() => removeSession.mutate(ps.id)}
                   />
                 );

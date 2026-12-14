@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DIFFICULTIES, DIFFICULTY_LABELS, isoDate, PLATFORM_LABELS, PLATFORMS, todayISO } from '@groundwork/shared';
+import { DIFFICULTIES, DIFFICULTY_LABELS, isoDate, type Entity, PLATFORM_LABELS, PLATFORMS, todayISO } from '@groundwork/shared';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { useCreate } from '@/lib/hooks';
+import { useSave } from '@/lib/hooks';
 import { emptyToUndefined, splitList } from '@/lib/utils';
 import { CheckboxField, FormActions, FormGrid, full, SelectField, TextField, toOptions } from './FormKit';
 
@@ -18,15 +18,17 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-export function ChallengeForm({ onDone }: { onDone: () => void }) {
-  const create = useCreate('challenges');
+export function ChallengeForm({ onDone, initial }: { onDone: () => void; initial?: Entity<'challenges'> }) {
+  const save = useSave('challenges');
   const { register, handleSubmit, formState: { errors } } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { platform: 'leetcode', title: '', difficulty: 'medium', date: todayISO(), minutes: 30, solved: true, topics: '', url: '' },
+    defaultValues: initial
+      ? { ...initial, topics: initial.topics.join(', '), url: initial.url ?? '' }
+      : { platform: 'leetcode', title: '', difficulty: 'medium', date: todayISO(), minutes: 30, solved: true, topics: '', url: '' },
   });
 
   const onSubmit = handleSubmit(async (v) => {
-    await create.mutateAsync({ ...v, topics: splitList(v.topics), url: emptyToUndefined(v.url) });
+    await save.mutateAsync({ id: initial?.id, input: { ...v, topics: splitList(v.topics), url: emptyToUndefined(v.url) } });
     onDone();
   });
 
@@ -42,7 +44,7 @@ export function ChallengeForm({ onDone }: { onDone: () => void }) {
         <TextField label="Link (optional)" placeholder="https://leetcode.com/problems/…" wrapperClassName={full} {...register('url')} />
         <CheckboxField label="Solved it" {...register('solved')} />
       </FormGrid>
-      <FormActions onCancel={onDone} pending={create.isPending} submitLabel="Log challenge" />
+      <FormActions onCancel={onDone} pending={save.isPending} submitLabel="Log challenge" editing={!!initial} />
     </form>
   );
 }

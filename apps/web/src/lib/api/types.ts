@@ -9,6 +9,8 @@ export interface ApiClient {
   list<C extends CollectionName>(collection: C): Promise<Entity<C>[]>;
   create<C extends CollectionName>(collection: C, input: EntityInput<C>): Promise<Entity<C>>;
   update<C extends CollectionName>(collection: C, id: string, patch: Partial<EntityInput<C>>): Promise<Entity<C>>;
+  /** Overwrite a whole record. Fields left out are cleared, unlike `update`. */
+  replace<C extends CollectionName>(collection: C, id: string, input: EntityInput<C>): Promise<Entity<C>>;
   remove<C extends CollectionName>(collection: C, id: string): Promise<void>;
   /** Restore the original sample data. */
   reset(): Promise<void>;

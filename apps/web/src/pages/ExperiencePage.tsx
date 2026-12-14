@@ -7,7 +7,7 @@ import { Chip } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/ListRow';
-import { ModalButton } from '@/components/ui/Modal';
+import { EditButton, ModalButton } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Segmented } from '@/components/ui/Segmented';
 import { StatCard } from '@/components/ui/StatCard';
@@ -117,11 +117,14 @@ export function ExperiencePage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className={cn('rounded-full border px-2.5 py-0.5 text-[11px] font-medium', JOB_CATEGORY_STYLE[j.category])}>{JOB_CATEGORY_LABELS[j.category]}</span>
+                      <EditButton title="Edit job experience" label={`Edit ${j.title}`}>
+                        {(close) => <JobForm initial={j} onDone={close} />}
+                      </EditButton>
                       <Button
                         variant="danger"
                         size="icon"
-                        aria-label="Delete job"
-                        className="opacity-0 group-hover:opacity-100"
+                        aria-label={`Delete ${j.title}`}
+                        className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                         onClick={() => confirm(`Delete "${j.title}"?`) && remove.mutate(j.id)}
                       >
                         <Trash2 size={14} />

@@ -3,14 +3,16 @@ import { Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
+import { EditButton } from './Modal';
 
-/** One row in an activity list, with an optional delete button that appears on hover. */
+/** One row in an activity list, with optional edit and delete buttons that appear on hover. */
 export function ListRow({
   icon,
   title,
   meta,
   right,
   onDelete,
+  edit,
   className,
 }: {
   icon?: ReactNode;
@@ -18,6 +20,8 @@ export function ListRow({
   meta?: ReactNode;
   right?: ReactNode;
   onDelete?: () => void;
+  /** Modal title and the edit form; `close` closes the modal. */
+  edit?: { title: string; form: (close: () => void) => ReactNode };
   className?: string;
 }) {
   return (
@@ -35,6 +39,7 @@ export function ListRow({
         {meta && <div className="mt-0.5 truncate text-xs text-slate-500">{meta}</div>}
       </div>
       {right}
+      {edit && <EditButton title={edit.title}>{edit.form}</EditButton>}
       {onDelete && (
         <Button
           variant="danger"
