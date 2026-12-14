@@ -27,14 +27,14 @@ interface NavItem {
 
 const NAV: { heading: string; items: NavItem[] }[] = [
   {
-    heading: 'Dashboards',
+    heading: 'Overview',
     items: [
       { to: '/progress', label: 'Progress', icon: Activity, color: 'text-indigo-300' },
       { to: '/portfolio', label: 'Portfolio', icon: Sparkles, color: 'text-fuchsia-300' },
     ],
   },
   {
-    heading: 'Categories',
+    heading: 'Track',
     items: [
       { to: '/networking', label: 'Networking', icon: Users, color: 'text-emerald-300' },
       { to: '/coding', label: 'Coding Challenges', icon: Terminal, color: 'text-cyan-300' },

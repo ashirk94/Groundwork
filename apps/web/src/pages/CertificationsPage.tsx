@@ -28,7 +28,7 @@ export function CertificationsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Category"
+        eyebrow="Credentials"
         title="Certifications"
         description="Credentials you've earned and the ones you're working toward. Click the front card to flip it."
         actions={

@@ -46,7 +46,7 @@ export function NetworkingPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Category"
+        eyebrow="Connections"
         title="Networking"
         description="Events, LinkedIn outreach and video call introductions with people in the industry."
         actions={

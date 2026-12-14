@@ -24,10 +24,10 @@ export function PageHeader({
             {eyebrow}
           </motion.p>
         )}
-        <h1 className="bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-3xl font-bold tracking-tight text-transparent md:text-4xl">
+        <h1 className="bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text pb-1.5 text-3xl font-bold tracking-tight text-transparent md:text-4xl">
           {title}
         </h1>
-        {description && <p className="mt-2 max-w-2xl text-sm text-slate-400">{description}</p>}
+        {description && <p className="mt-1 max-w-2xl text-sm text-slate-400">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>

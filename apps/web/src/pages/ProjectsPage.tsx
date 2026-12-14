@@ -45,7 +45,7 @@ export function ProjectsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Category"
+        eyebrow="Builds"
         title="Projects"
         description="Show off what you've built and track the hours you put into each project."
         actions={

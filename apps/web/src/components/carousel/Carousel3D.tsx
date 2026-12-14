@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, useMotionValue, useTransform } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -41,11 +41,32 @@ export function Carousel3D<T>({
     if (index >= n && n > 0) setIndex(0);
   }, [n, index]);
 
+  // Autoplay progress, 0 → 1. Pausing freezes it where it is (like a video
+  // scrubber) and resuming continues from that point instead of restarting.
+  const progress = useMotionValue(0);
+  const barWidth = useTransform(progress, (p) => `${p * 100}%`);
+
+  // Any slide change, manual or automatic, starts the timer over.
+  useEffect(() => {
+    progress.set(0);
+  }, [index, progress]);
+
   useEffect(() => {
     if (paused || n < 2 || !autoPlayMs) return;
-    const t = setInterval(() => go(1), autoPlayMs);
-    return () => clearInterval(t);
-  }, [paused, n, autoPlayMs, go]);
+    let last = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const next = progress.get() + (now - last) / autoPlayMs;
+      last = now;
+      if (next >= 1) {
+        progress.set(0);
+        go(1);
+      } else {
+        progress.set(next);
+      }
+      frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [paused, n, autoPlayMs, go, progress]);
 
   if (n === 0) return null;
 
@@ -126,11 +147,8 @@ export function Carousel3D<T>({
               >
                 {i === index && (
                   <motion.span
-                    key={`${index}-${paused}`}
                     className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-300"
-                    initial={{ width: paused || !autoPlayMs ? '100%' : '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: paused || !autoPlayMs ? 0 : autoPlayMs / 1000, ease: 'linear' }}
+                    style={{ width: autoPlayMs ? barWidth : '100%' }}
                   />
                 )}
               </button>

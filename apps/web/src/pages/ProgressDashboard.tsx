@@ -100,7 +100,7 @@ export function ProgressDashboard() {
   return (
     <div>
       <PageHeader
-        eyebrow="Dashboard"
+        eyebrow="Momentum"
         title="Progress"
         description="The work behind your job search: hours coding, building and networking, week by week."
         actions={

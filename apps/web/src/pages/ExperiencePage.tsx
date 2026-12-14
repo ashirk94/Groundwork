@@ -31,7 +31,7 @@ export function ExperiencePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Category"
+        eyebrow="Career"
         title="Job Experience"
         description="Tech-related roles: software engineering, QA, IT, AI training, data, DevOps and more."
         actions={

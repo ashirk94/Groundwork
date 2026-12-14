@@ -44,7 +44,7 @@ export function PortfolioDashboard() {
 
   return (
     <div>
-      <PageHeader eyebrow="Dashboard" title="Portfolio" description="What you've built, earned and done. This is the page to show recruiters." />
+      <PageHeader eyebrow="Showcase" title="Portfolio" description="What you've built, earned and done. This is the page to show recruiters." />
 
       {/* Profile hero */}
       <Card className="relative overflow-hidden p-0">

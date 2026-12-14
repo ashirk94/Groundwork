@@ -56,7 +56,7 @@ export function CodingPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Category"
+        eyebrow="Practice"
         title="Coding Challenges"
         description="LeetCode, HackerRank and other practice problems, with the time you spent on each."
         actions={
