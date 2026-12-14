@@ -121,8 +121,8 @@ export function ProgressDashboard() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Hours this week" value={weekTotal} decimals={1} suffix="h" icon={<Clock size={16} />} change={percentChange(weekTotal, s.prev?.total ?? 0)} hint="vs last week" delay={0} />
         <StatCard label="Problems solved" value={s.solvedThisWeek} suffix="this week" icon={<Trophy size={16} />} accent="text-cyan-300 bg-cyan-400/10" change={percentChange(s.solvedThisWeek, s.solvedLastWeek)} hint={`${s.solvedTotal} total`} delay={0.05} />
-        <StatCard label="Outreach this week" value={s.outreachThisWeek} suffix="contacts" icon={<MessageSquare size={16} />} accent="text-emerald-300 bg-emerald-400/10" change={percentChange(s.outreachThisWeek, s.outreachLastWeek)} hint="messages + calls" delay={0.1} />
-        <StatCard label="Coding streak" value={s.streak} suffix={s.streak === 1 ? 'day' : 'days'} icon={<Flame size={16} />} accent="text-orange-300 bg-orange-400/10" hint="days in a row with a solve" delay={0.15} />
+        <StatCard label="Outreach this week" value={s.outreachThisWeek} suffix="contacts" icon={<MessageSquare size={16} />} accent="text-rose-300 bg-rose-400/10" change={percentChange(s.outreachThisWeek, s.outreachLastWeek)} hint="messages + calls" delay={0.1} />
+        <StatCard label="Coding streak" value={s.streak} suffix={s.streak === 1 ? 'day' : 'days'} icon={<Flame size={16} />} accent="text-cyan-300 bg-cyan-400/10" hint="days in a row with a solve" delay={0.15} />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -186,9 +186,9 @@ export function ProgressDashboard() {
                 <IconBubble className={cn('h-8 w-8 rounded-lg', CATEGORY[f.category].bg, CATEGORY[f.category].text)}>{f.icon}</IconBubble>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm text-slate-200">{f.title}</div>
-                  <div className="truncate text-[11px] text-slate-500">{f.meta}</div>
+                  <div className="truncate text-[0.75rem] text-slate-500">{f.meta}</div>
                 </div>
-                <span className="shrink-0 text-[11px] text-slate-500">{formatDate(f.date, { month: 'short', day: 'numeric' })}</span>
+                <span className="shrink-0 text-[0.75rem] text-slate-500">{formatDate(f.date, { month: 'short', day: 'numeric' })}</span>
               </motion.li>
             ))}
           </ul>
@@ -227,7 +227,7 @@ function CategoryCard({
           {stats.map((st) => (
             <div key={st.label} className="min-w-0">
               <dd className="whitespace-nowrap text-lg font-bold text-white tabular-nums">{st.value}</dd>
-              <dt className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-500" title={st.label}>
+              <dt className="mt-0.5 line-clamp-2 text-[0.75rem] leading-snug text-slate-500" title={st.label}>
                 {st.label}
               </dt>
             </div>

@@ -39,7 +39,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="glass relative max-h-[90vh] w-full max-w-lg overflow-y-auto border-white/15 bg-slate-900/95 p-6"
+            className="glass relative max-h-[90vh] w-full max-w-lg overflow-y-auto bg-slate-950 p-6"
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -47,7 +47,7 @@ export function Modal({
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-lg font-semibold text-white">{title}</h2>
+                <h2 className="font-display text-lg font-bold uppercase tracking-[0.06em] text-slate-50">{title}</h2>
                 {description && <p className="mt-1 text-sm text-slate-400">{description}</p>}
               </div>
               <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">

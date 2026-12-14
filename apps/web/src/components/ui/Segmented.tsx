@@ -16,7 +16,7 @@ export function Segmented<T extends string>({
 }) {
   const id = useId();
   return (
-    <div className={cn('inline-flex flex-wrap gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-1', className)}>
+    <div className={cn('inline-flex flex-wrap gap-1 border border-slate-300/25 bg-slate-950/50 p-1', className)}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -25,20 +25,20 @@ export function Segmented<T extends string>({
             type="button"
             onClick={() => onChange(o.value)}
             className={cn(
-              'relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-              active ? 'text-white' : 'text-slate-400 hover:text-slate-200',
+              'relative px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-wider transition-colors',
+              active ? 'text-slate-950' : 'text-slate-400 hover:text-slate-100',
             )}
           >
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                className="absolute inset-0 rounded-lg bg-white/10 ring-1 ring-white/15"
+                className="absolute inset-0 bg-indigo-400"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
             )}
             <span className="relative flex items-center gap-1.5">
               {o.label}
-              {o.count != null && <span className="text-[10px] text-slate-500">{o.count}</span>}
+              {o.count != null && <span className={cn('text-[0.6875rem]', active ? 'text-slate-800' : 'text-slate-500')}>{o.count}</span>}
             </span>
           </button>
         );

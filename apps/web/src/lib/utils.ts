@@ -30,19 +30,19 @@ export const emptyToUndefined = (s: string | undefined) => (s && s.trim() ? s.tr
 
 /** One color per tracking category, used everywhere (charts, badges, icons). */
 export const CATEGORY = {
-  networking: { label: 'Networking', hex: '#34d399', text: 'text-emerald-300', bg: 'bg-emerald-400/10', border: 'border-emerald-400/30' },
-  coding: { label: 'Coding Challenges', hex: '#22d3ee', text: 'text-cyan-300', bg: 'bg-cyan-400/10', border: 'border-cyan-400/30' },
-  projects: { label: 'Projects', hex: '#a78bfa', text: 'text-violet-300', bg: 'bg-violet-400/10', border: 'border-violet-400/30' },
+  networking: { label: 'Networking', hex: '#ff7b72', text: 'text-rose-300', bg: 'bg-rose-400/10', border: 'border-rose-400/30' },
+  coding: { label: 'Coding Challenges', hex: '#6fd3ff', text: 'text-cyan-300', bg: 'bg-cyan-400/10', border: 'border-cyan-400/30' },
+  projects: { label: 'Projects', hex: '#ffc83d', text: 'text-amber-300', bg: 'bg-amber-400/10', border: 'border-amber-400/30' },
 } as const;
 export type TrackingCategory = keyof typeof CATEGORY;
 
 export const ACCENT: Record<Accent, { gradient: string; text: string; ring: string; hex: string; soft: string }> = {
-  indigo: { gradient: 'from-indigo-500 via-blue-500 to-sky-400', text: 'text-indigo-300', ring: 'ring-indigo-400/40', hex: '#818cf8', soft: 'bg-indigo-500/15' },
-  violet: { gradient: 'from-violet-500 via-fuchsia-500 to-pink-400', text: 'text-violet-300', ring: 'ring-violet-400/40', hex: '#a78bfa', soft: 'bg-violet-500/15' },
-  cyan: { gradient: 'from-cyan-400 via-sky-500 to-blue-600', text: 'text-cyan-300', ring: 'ring-cyan-400/40', hex: '#22d3ee', soft: 'bg-cyan-500/15' },
-  emerald: { gradient: 'from-emerald-400 via-teal-500 to-cyan-600', text: 'text-emerald-300', ring: 'ring-emerald-400/40', hex: '#34d399', soft: 'bg-emerald-500/15' },
-  amber: { gradient: 'from-amber-400 via-orange-500 to-rose-500', text: 'text-amber-300', ring: 'ring-amber-400/40', hex: '#fbbf24', soft: 'bg-amber-500/15' },
-  rose: { gradient: 'from-rose-500 via-pink-500 to-fuchsia-500', text: 'text-rose-300', ring: 'ring-rose-400/40', hex: '#fb7185', soft: 'bg-rose-500/15' },
+  indigo: { gradient: 'from-slate-800 via-slate-800 to-indigo-500/45', text: 'text-indigo-300', ring: 'ring-indigo-400/40', hex: '#ffc83d', soft: 'bg-indigo-500/15' },
+  violet: { gradient: 'from-slate-800 via-slate-800 to-violet-500/45', text: 'text-violet-300', ring: 'ring-violet-400/40', hex: '#b9a8ff', soft: 'bg-violet-500/15' },
+  cyan: { gradient: 'from-slate-800 via-slate-800 to-cyan-500/45', text: 'text-cyan-300', ring: 'ring-cyan-400/40', hex: '#6fd3ff', soft: 'bg-cyan-500/15' },
+  emerald: { gradient: 'from-slate-800 via-slate-800 to-emerald-500/45', text: 'text-emerald-300', ring: 'ring-emerald-400/40', hex: '#6fe3b8', soft: 'bg-emerald-500/15' },
+  amber: { gradient: 'from-slate-800 via-slate-800 to-amber-500/45', text: 'text-amber-300', ring: 'ring-amber-400/40', hex: '#ffc83d', soft: 'bg-amber-500/15' },
+  rose: { gradient: 'from-slate-800 via-slate-800 to-rose-500/45', text: 'text-rose-300', ring: 'ring-rose-400/40', hex: '#ff7b72', soft: 'bg-rose-500/15' },
 };
 
 export const JOB_CATEGORY_STYLE: Record<JobCategory, string> = {
@@ -56,9 +56,9 @@ export const JOB_CATEGORY_STYLE: Record<JobCategory, string> = {
 };
 
 export const DIFFICULTY_STYLE = {
-  easy: { text: 'text-emerald-300', bg: 'bg-emerald-400/15 border-emerald-400/30', hex: '#34d399' },
-  medium: { text: 'text-amber-300', bg: 'bg-amber-400/15 border-amber-400/30', hex: '#fbbf24' },
-  hard: { text: 'text-rose-300', bg: 'bg-rose-400/15 border-rose-400/30', hex: '#fb7185' },
+  easy: { text: 'text-emerald-300', bg: 'bg-emerald-400/15 border-emerald-400/30', hex: '#6fe3b8' },
+  medium: { text: 'text-amber-300', bg: 'bg-amber-400/15 border-amber-400/30', hex: '#ffc83d' },
+  hard: { text: 'text-rose-300', bg: 'bg-rose-400/15 border-rose-400/30', hex: '#ff7b72' },
 } as const;
 
 export function initials(name: string) {

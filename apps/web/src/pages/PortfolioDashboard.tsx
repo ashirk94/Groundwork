@@ -48,7 +48,7 @@ export function PortfolioDashboard() {
 
       {/* Profile hero */}
       <Card className="relative overflow-hidden p-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-fuchsia-500/10 to-cyan-500/20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-transparent to-transparent" />
         <motion.div
           className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-indigo-500/30 blur-3xl"
           animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
@@ -59,7 +59,7 @@ export function PortfolioDashboard() {
             initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.1 }}
-            className="grid h-24 w-24 shrink-0 place-items-center rounded-3xl bg-gradient-to-br from-indigo-400 via-violet-500 to-cyan-400 text-3xl font-black text-white shadow-2xl shadow-indigo-500/30"
+            className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl border border-indigo-400/40 bg-indigo-400/10 text-3xl font-bold text-indigo-300"
           >
             {initials(profile.name)}
           </motion.div>
@@ -88,7 +88,7 @@ export function PortfolioDashboard() {
                 <div className="text-3xl font-bold text-white tabular-nums">
                   <AnimatedNumber value={x.value} decimals={x.decimals} />
                 </div>
-                <div className="mt-1 text-[11px] text-slate-400">{x.label}</div>
+                <div className="mt-1 text-[0.75rem] text-slate-400">{x.label}</div>
               </div>
             ))}
           </div>
@@ -97,7 +97,7 @@ export function PortfolioDashboard() {
 
       {/* Projects carousel */}
       <section className="mt-10">
-        <SectionTitle icon={<FolderKanban size={18} />} title="Featured projects" to="/projects" color="text-violet-300" />
+        <SectionTitle icon={<FolderKanban size={18} />} title="Featured projects" to="/projects" color="text-amber-300" />
         <Carousel3D
           label="Featured projects"
           items={s.carouselProjects}
@@ -110,7 +110,7 @@ export function PortfolioDashboard() {
 
       {/* Certifications carousel */}
       <section className="mt-12">
-        <SectionTitle icon={<Award size={18} />} title="Certifications" to="/certifications" color="text-amber-300" />
+        <SectionTitle icon={<Award size={18} />} title="Certifications" to="/certifications" color="text-violet-300" />
         <Carousel3D
           label="Certifications"
           items={d.certifications}
@@ -142,7 +142,7 @@ export function PortfolioDashboard() {
                 <span className={cn('absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-slate-950', j.endDate ? 'bg-slate-500' : 'bg-emerald-400 shadow-[0_0_12px] shadow-emerald-400')} />
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-semibold text-white">{j.title}</span>
-                  <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-medium', JOB_CATEGORY_STYLE[j.category])}>{JOB_CATEGORY_LABELS[j.category]}</span>
+                  <span className={cn('rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium', JOB_CATEGORY_STYLE[j.category])}>{JOB_CATEGORY_LABELS[j.category]}</span>
                 </div>
                 <div className="mt-0.5 text-xs text-slate-400">
                   {j.company} · {formatMonthYear(j.startDate)} – {j.endDate ? formatMonthYear(j.endDate) : 'Present'}
@@ -167,10 +167,10 @@ export function PortfolioDashboard() {
                   whileHover={{ scale: 1.08, y: -2 }}
                   className="cursor-default rounded-lg border px-2.5 py-1 font-medium"
                   style={{
-                    fontSize: 11 + weight * 5,
+                    fontSize: 13 + weight * 5,
                     borderColor: `rgb(129 140 248 / ${0.15 + weight * 0.4})`,
                     background: `rgb(129 140 248 / ${0.05 + weight * 0.18})`,
-                    color: weight > 0.6 ? '#e0e7ff' : '#cbd5e1',
+                    color: weight > 0.6 ? '#e6eef9' : '#afc6e4',
                   }}
                 >
                   {skill}

@@ -1,5 +1,6 @@
 import { addDays, startOfWeek, toISODate } from '@groundwork/shared';
 import { motion } from 'motion/react';
+import { useId } from 'react';
 import {
   Area,
   AreaChart,
@@ -17,27 +18,41 @@ import {
 import type { WeekBucket } from '@/lib/stats';
 import { CATEGORY, cn, formatMinutes } from '@/lib/utils';
 
-const axis = { stroke: '#64748b', fontSize: 11, tickLine: false, axisLine: false } as const;
-const grid = <CartesianGrid strokeDasharray="3 3" stroke="rgb(255 255 255 / 0.06)" vertical={false} />;
+const axis = { stroke: '#9db6d9', fontSize: 13, fontFamily: 'var(--font-mono)', tickLine: false, axisLine: false } as const;
+const grid = <CartesianGrid strokeDasharray="2 4" stroke="rgb(208 223 242 / 0.14)" vertical={false} />;
 const tooltipStyle = {
   contentStyle: {
-    background: 'rgb(15 23 42 / 0.95)',
-    border: '1px solid rgb(255 255 255 / 0.1)',
-    borderRadius: 12,
-    fontSize: 12,
-    boxShadow: '0 10px 30px rgb(0 0 0 / 0.4)',
+    background: '#050b15',
+    border: '1px solid rgb(208 223 242 / 0.35)',
+    borderRadius: 0,
+    fontSize: 13,
+    fontFamily: 'var(--font-mono)',
+    boxShadow: 'none',
   },
-  labelStyle: { color: '#e2e8f0', fontWeight: 600, marginBottom: 4 },
+  labelStyle: { color: '#d0dff2', fontWeight: 600, marginBottom: 4 },
   itemStyle: { padding: 0 },
   cursor: { fill: 'rgb(255 255 255 / 0.04)' },
 };
 
-/** Stacked weekly hours across the three tracking categories. */
+/**
+ * Stacked weekly hours across the three tracking categories, drawn like sections on a
+ * blueprint: each layer is outlined in its colour and filled with diagonal hatching, so a
+ * week reads as foundation layers stacked on each other.
+ */
 export function WeeklyHoursChart({ data, height = 260 }: { data: WeekBucket[]; height?: number }) {
   const keys = ['projects', 'coding', 'networking'] as const;
+  const id = useId().replace(/:/g, '');
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 4, left: -18, bottom: 0 }}>
+        <defs>
+          {keys.map((k, i) => (
+            <pattern key={k} id={`${id}-hatch-${k}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform={`rotate(${[45, -45, 90][i]})`}>
+              <rect width="6" height="6" fill={CATEGORY[k].hex} fillOpacity={0.18} />
+              <line x1="0" y1="0" x2="0" y2="6" stroke={CATEGORY[k].hex} strokeWidth="2" strokeOpacity={0.85} />
+            </pattern>
+          ))}
+        </defs>
         {grid}
         <XAxis dataKey="label" {...axis} interval="preserveStartEnd" />
         <YAxis {...axis} unit="h" />
@@ -47,8 +62,9 @@ export function WeeklyHoursChart({ data, height = 260 }: { data: WeekBucket[]; h
             key={k}
             dataKey={k}
             stackId="a"
-            fill={CATEGORY[k].hex}
-            radius={i === keys.length - 1 ? [6, 6, 0, 0] : [0, 0, 0, 0]}
+            fill={`url(#${id}-hatch-${k})`}
+            stroke={CATEGORY[k].hex}
+            strokeWidth={1.25}
             animationDuration={900}
             animationBegin={i * 120}
           />
@@ -63,7 +79,7 @@ export function ChartLegend({ items }: { items: { label: string; color: string; 
     <div className="flex flex-wrap gap-x-4 gap-y-1.5">
       {items.map((i) => (
         <span key={i.label} className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-          <span className="h-2.5 w-2.5 rounded-sm" style={{ background: i.color }} />
+          <span className="h-2.5 w-2.5 border" style={{ borderColor: i.color, background: `${i.color}40` }} />
           {i.label}
           {i.value && <span className="font-medium text-slate-200">{i.value}</span>}
         </span>
@@ -109,7 +125,7 @@ export function DonutChart({
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-2xl font-bold text-white tabular-nums">{centerValue}</span>
-        <span className="text-[11px] text-slate-400">{centerLabel}</span>
+        <span className="text-[0.75rem] text-slate-400">{centerLabel}</span>
       </div>
     </div>
   );
@@ -163,9 +179,9 @@ export function HorizontalBars({
     <ResponsiveContainer width="100%" height={height ?? Math.max(120, data.length * 44)}>
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
         <XAxis type="number" hide />
-        <YAxis type="category" dataKey="name" {...axis} width={120} tick={{ fill: '#cbd5e1', fontSize: 12 }} />
+        <YAxis type="category" dataKey="name" {...axis} width={120} tick={{ fill: '#c0d2ea', fontSize: 12 }} />
         <Tooltip {...tooltipStyle} formatter={(v) => [`${v}${unit}`, '']} separator="" />
-        <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={18} animationDuration={900} label={{ position: 'right', fill: '#94a3b8', fontSize: 11, formatter: (v: unknown) => `${v}${unit}` }}>
+        <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={18} animationDuration={900} label={{ position: 'right', fill: '#9db6d9', fontSize: 13, formatter: (v: unknown) => `${v}${unit}` }}>
           {data.map((d) => (
             <Cell key={d.name} fill={d.color} />
           ))}
@@ -176,12 +192,23 @@ export function HorizontalBars({
 }
 
 /** GitHub-style contribution grid: one column per week, one row per weekday. */
-export function ActivityHeatmap({ minutesByDay, weeks = 16, color = '#818cf8' }: { minutesByDay: Map<string, number>; weeks?: number; color?: string }) {
+/** Four solid shades from deep blue to white ink, like pencil pressing harder on a blueprint. */
+const HEATMAP_INK = ['#1f4f86', '#2f78b8', '#6fbbea', '#e6f4ff'] as const;
+
+export function ActivityHeatmap({
+  minutesByDay,
+  weeks = 16,
+  shades = HEATMAP_INK,
+}: {
+  minutesByDay: Map<string, number>;
+  weeks?: number;
+  /** Colours for activity levels 1–4. */
+  shades?: readonly string[];
+}) {
   const today = new Date();
   const first = startOfWeek(addDays(today, -7 * (weeks - 1)));
   const todayISO = toISODate(today);
   const level = (m: number) => (m === 0 ? 0 : m < 30 ? 1 : m < 90 ? 2 : m < 180 ? 3 : 4);
-  const opacity = [0, 0.25, 0.5, 0.75, 1];
 
   const columns = Array.from({ length: weeks }, (_, w) =>
     Array.from({ length: 7 }, (_, d) => {
@@ -194,7 +221,7 @@ export function ActivityHeatmap({ minutesByDay, weeks = 16, color = '#818cf8' }:
   return (
     <div>
       <div className="flex gap-2">
-        <div className="hidden flex-col justify-between py-0.5 text-[10px] text-slate-500 sm:flex">
+        <div className="hidden flex-col justify-between py-0.5 text-[0.6875rem] text-slate-500 sm:flex">
           <span>Mon</span>
           <span>Thu</span>
           <span>Sun</span>
@@ -211,17 +238,18 @@ export function ActivityHeatmap({ minutesByDay, weeks = 16, color = '#818cf8' }:
                   whileHover={{ scale: 1.35 }}
                   title={`${cell.date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}: ${cell.minutes ? formatMinutes(cell.minutes) : 'no activity'}`}
                   className={cn('aspect-square rounded-[4px] bg-white/[0.05]', cell.iso === todayISO && 'ring-1 ring-white/60')}
-                  style={level(cell.minutes) ? { backgroundColor: hexWithAlpha(color, opacity[level(cell.minutes)]) } : undefined}
+                  style={level(cell.minutes) ? { backgroundColor: shades[level(cell.minutes) - 1] } : undefined}
                 />
               ))}
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-[10px] text-slate-500">
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-[0.6875rem] text-slate-500">
         Less
-        {opacity.map((o, i) => (
-          <span key={i} className="h-2.5 w-2.5 rounded-[3px] bg-white/[0.05]" style={i ? { backgroundColor: hexWithAlpha(color, o) } : undefined} />
+        <span className="h-2.5 w-2.5 rounded-[3px] bg-white/[0.05]" />
+        {shades.map((c) => (
+          <span key={c} className="h-2.5 w-2.5 rounded-[3px]" style={{ backgroundColor: c }} />
         ))}
         More
       </div>
@@ -229,7 +257,3 @@ export function ActivityHeatmap({ minutesByDay, weeks = 16, color = '#818cf8' }:
   );
 }
 
-function hexWithAlpha(hex: string, alpha: number) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgb(${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255} / ${alpha})`;
-}

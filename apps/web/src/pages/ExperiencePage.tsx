@@ -88,7 +88,7 @@ export function ExperiencePage() {
                   <div className="text-xs font-medium text-slate-300">
                     {formatMonthYear(j.startDate)} – {current ? 'Present' : formatMonthYear(j.endDate!)}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500">{formatDuration(monthsBetween(j.startDate, j.endDate))}</div>
+                  <div className="mt-0.5 text-[0.75rem] text-slate-500">{formatDuration(monthsBetween(j.startDate, j.endDate))}</div>
                 </div>
 
                 <div className="relative z-10 mt-3 shrink-0">
@@ -116,7 +116,7 @@ export function ExperiencePage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={cn('rounded-full border px-2.5 py-0.5 text-[11px] font-medium', JOB_CATEGORY_STYLE[j.category])}>{JOB_CATEGORY_LABELS[j.category]}</span>
+                      <span className={cn('rounded-full border px-2.5 py-0.5 text-[0.75rem] font-medium', JOB_CATEGORY_STYLE[j.category])}>{JOB_CATEGORY_LABELS[j.category]}</span>
                       <EditButton title="Edit job experience" label={`Edit ${j.title}`}>
                         {(close) => <JobForm initial={j} onDone={close} />}
                       </EditButton>

@@ -5,7 +5,7 @@ export function Badge({ children, className }: { children: ReactNode; className?
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300',
+        'inline-flex items-center gap-1 whitespace-nowrap border border-slate-300/30 px-1.5 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wider text-slate-300',
         className,
       )}
     >
@@ -15,5 +15,5 @@ export function Badge({ children, className }: { children: ReactNode; className?
 }
 
 export function Chip({ children }: { children: ReactNode }) {
-  return <span className="rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[11px] text-slate-300">{children}</span>;
+  return <span className="border border-slate-300/20 px-1.5 py-0.5 font-mono text-[0.75rem] text-slate-300">{children}</span>;
 }

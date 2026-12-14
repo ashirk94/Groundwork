@@ -2,16 +2,15 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 const VARIANTS = {
-  primary:
-    'bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-400 hover:to-violet-400',
-  secondary: 'border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10',
+  primary: 'bg-indigo-400 font-semibold text-slate-950 hover:bg-indigo-300',
+  secondary: 'border border-slate-300/40 bg-slate-950/40 text-slate-100 hover:border-slate-100 hover:bg-slate-100/[0.06]',
   ghost: 'text-slate-400 hover:bg-white/5 hover:text-slate-100',
   danger: 'text-slate-500 hover:bg-rose-500/10 hover:text-rose-300',
 } as const;
 
 const SIZES = {
-  sm: 'h-8 gap-1.5 rounded-lg px-3 text-xs',
-  md: 'h-10 gap-2 rounded-xl px-4 text-sm',
+  sm: 'h-8 gap-1.5 rounded-lg px-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em]',
+  md: 'h-9 gap-2 rounded-lg px-3.5 font-mono text-[0.75rem] uppercase tracking-[0.1em]',
   icon: 'h-8 w-8 rounded-lg',
 } as const;
 

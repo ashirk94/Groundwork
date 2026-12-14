@@ -3,14 +3,14 @@ import { cn } from '@/lib/utils';
 import { Button } from '../ui/Button';
 
 const control =
-  'w-full rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 transition focus:border-indigo-400/60 focus:outline-none focus:ring-2 focus:ring-indigo-400/20';
+  'w-full rounded-none border border-slate-300/30 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 transition focus:border-indigo-400/60 focus:outline-none focus:ring-2 focus:ring-indigo-400/20';
 
 function Label({ label, error, hint, children, className }: { label: string; error?: string; hint?: string; children: ReactNode; className?: string }) {
   return (
     <label className={cn('flex flex-col gap-1.5', className)}>
-      <span className="text-xs font-medium text-slate-300">{label}</span>
+      <span className="label-tech text-[0.6875rem] text-slate-400">{label}</span>
       {children}
-      {error ? <span className="text-[11px] text-rose-300">{error}</span> : hint && <span className="text-[11px] text-slate-500">{hint}</span>}
+      {error ? <span className="text-[0.75rem] text-rose-300">{error}</span> : hint && <span className="text-[0.75rem] text-slate-500">{hint}</span>}
     </label>
   );
 }

@@ -57,7 +57,7 @@ export function CertificationCard({ cert, active }: { cert: Certification; activ
               </span>
             )}
             {active && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+              <span className="inline-flex items-center gap-1 text-[0.75rem] text-slate-500">
                 <RotateCw size={11} /> Click to flip
               </span>
             )}
@@ -99,7 +99,7 @@ export function CertificationCard({ cert, active }: { cert: Certification; activ
           </dl>
           {cert.skills.length > 0 && (
             <div className="relative mt-5">
-              <div className="mb-2 text-[11px] uppercase tracking-wider text-slate-500">Skills</div>
+              <div className="mb-2 text-[0.75rem] uppercase tracking-wider text-slate-500">Skills</div>
               <div className="flex flex-wrap gap-1.5">
                 {cert.skills.map((s) => (
                   <Chip key={s}>{s}</Chip>

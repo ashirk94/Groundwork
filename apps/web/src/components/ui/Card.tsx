@@ -2,7 +2,7 @@ import { motion, type HTMLMotionProps } from 'motion/react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/** Frosted-glass panel that fades up into view. */
+/** Drafted panel (outline plus corner marks) that fades up into view. */
 export function Card({ className, delay = 0, ...props }: HTMLMotionProps<'div'> & { delay?: number }) {
   return (
     <motion.div
@@ -31,7 +31,7 @@ export function CardHeader({
       <div className="flex items-center gap-2.5">
         {icon}
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">{title}</h2>
+          <h2 className="font-display text-[1rem] font-semibold uppercase tracking-[0.08em] text-slate-50">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
         </div>
       </div>

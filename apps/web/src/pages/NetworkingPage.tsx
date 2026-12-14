@@ -65,31 +65,31 @@ export function NetworkingPage() {
       />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Events attended" value={events.length} icon={<CalendarDays size={16} />} accent="text-emerald-300 bg-emerald-400/10" hint={`${s.eventHours}h · ${s.contacts} new contacts`} />
+        <StatCard label="Events attended" value={events.length} icon={<CalendarDays size={16} />} accent="text-rose-300 bg-rose-400/10" hint={`${s.eventHours}h · ${s.contacts} new contacts`} />
         <StatCard label="LinkedIn messages" value={s.totalMessages} icon={<MessageSquare size={16} />} accent="text-sky-300 bg-sky-400/10" hint={`${s.messagesThisWeek} this week`} delay={0.05} />
         <StatCard label="Reply rate" value={s.replyRate} suffix="%" icon={<Reply size={16} />} accent="text-violet-300 bg-violet-400/10" hint="replies ÷ messages" delay={0.1} />
-        <StatCard label="Video intros" value={intros.length} icon={<Video size={16} />} accent="text-amber-300 bg-amber-400/10" hint={`${formatMinutes(s.introMinutes)} on calls`} delay={0.15} />
+        <StatCard label="Video intros" value={intros.length} icon={<Video size={16} />} accent="text-slate-100 bg-slate-100/10" hint={`${formatMinutes(s.introMinutes)} on calls`} delay={0.15} />
       </div>
 
       <Card className="mt-4" delay={0.1}>
         <CardHeader
           title="Weekly outreach"
           subtitle="LinkedIn messages sent and video intros, last 12 weeks"
-          action={<ChartLegend items={[{ label: 'Messages', color: '#38bdf8' }, { label: 'Video intros', color: '#fbbf24' }]} />}
+          action={<ChartLegend items={[{ label: 'Messages', color: '#ff7b72' }, { label: 'Video intros', color: '#e6eef9' }]} />}
         />
         <ResponsiveContainer width="100%" height={240}>
           <ComposedChart data={s.chart} margin={{ top: 8, right: 4, left: -18, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgb(255 255 255 / 0.06)" vertical={false} />
-            <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-            <YAxis yAxisId="l" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
-            <YAxis yAxisId="r" orientation="right" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} width={24} />
+            <XAxis dataKey="label" stroke="#9db6d9" fontSize={13} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+            <YAxis yAxisId="l" stroke="#9db6d9" fontSize={13} tickLine={false} axisLine={false} allowDecimals={false} />
+            <YAxis yAxisId="r" orientation="right" stroke="#9db6d9" fontSize={13} tickLine={false} axisLine={false} allowDecimals={false} width={24} />
             <Tooltip
-              contentStyle={{ background: 'rgb(15 23 42 / 0.95)', border: '1px solid rgb(255 255 255 / 0.1)', borderRadius: 12, fontSize: 12 }}
-              labelStyle={{ color: '#e2e8f0', fontWeight: 600 }}
+              contentStyle={{ background: '#0b182c', border: '1px solid rgb(255 255 255 / 0.1)', borderRadius: 12, fontSize: 12 }}
+              labelStyle={{ color: '#d0dff2', fontWeight: 600 }}
               cursor={{ fill: 'rgb(255 255 255 / 0.04)' }}
             />
-            <Bar yAxisId="l" dataKey="messages" name="Messages" fill="#38bdf8" radius={[6, 6, 0, 0]} animationDuration={900} />
-            <Line yAxisId="r" dataKey="intros" name="Video intros" stroke="#fbbf24" strokeWidth={2.5} dot={{ r: 3, fill: '#fbbf24' }} type="monotone" animationDuration={1200} />
+            <Bar yAxisId="l" dataKey="messages" name="Messages" fill="#ff7b72" radius={[6, 6, 0, 0]} animationDuration={900} />
+            <Line yAxisId="r" dataKey="intros" name="Video intros" stroke="#e6eef9" strokeWidth={2} dot={{ r: 3, fill: '#050b15', stroke: '#e6eef9', strokeWidth: 2 }} type="monotone" animationDuration={1200} />
           </ComposedChart>
         </ResponsiveContainer>
       </Card>
@@ -113,7 +113,7 @@ export function NetworkingPage() {
               [...events].sort(byDateDesc).map((e) => (
                 <ListRow
                   key={e.id}
-                  icon={<IconBubble className="bg-emerald-400/10 text-emerald-300"><Users size={16} /></IconBubble>}
+                  icon={<IconBubble className="bg-rose-400/10 text-rose-300"><Users size={16} /></IconBubble>}
                   title={e.name}
                   meta={`${formatDate(e.date)}${e.location ? ` · ${e.location}` : ''}${e.notes ? ` · ${e.notes}` : ''}`}
                   right={
@@ -143,7 +143,7 @@ export function NetworkingPage() {
               [...intros].sort(byDateDesc).map((i) => (
                 <ListRow
                   key={i.id}
-                  icon={<IconBubble className="bg-amber-400/10 text-amber-300"><Video size={16} /></IconBubble>}
+                  icon={<IconBubble className="bg-slate-100/10 text-slate-100"><Video size={16} /></IconBubble>}
                   title={`${i.contactName}${i.role ? ` · ${i.role}` : ''} @ ${i.company}`}
                   meta={`${formatDate(i.date)}${i.notes ? ` · ${i.notes}` : ''}`}
                   right={<Badge><Clock size={11} /> {formatMinutes(i.minutes)}</Badge>}

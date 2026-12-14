@@ -61,7 +61,7 @@ export function ProjectsPage() {
       />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Projects" value={projects.length} icon={<FolderKanban size={16} />} accent="text-violet-300 bg-violet-400/10" />
+        <StatCard label="Projects" value={projects.length} icon={<FolderKanban size={16} />} accent="text-amber-300 bg-amber-400/10" />
         <StatCard label="Shipped" value={s.shipped} icon={<Rocket size={16} />} accent="text-emerald-300 bg-emerald-400/10" delay={0.05} />
         <StatCard label="Hours logged" value={s.totalHours} decimals={1} suffix="h" icon={<Layers size={16} />} accent="text-indigo-300 bg-indigo-400/10" delay={0.1} />
         <StatCard label="This week" value={s.weekHours} decimals={1} suffix="h" icon={<Clock size={16} />} accent="text-sky-300 bg-sky-400/10" delay={0.15} />
@@ -87,7 +87,7 @@ export function ProjectsPage() {
         </Card>
         <Card delay={0.05}>
           <CardHeader title="Project hours per week" subtitle="Last 12 weeks" />
-          <TrendChart data={s.weekly} color="#a78bfa" unit="h" name="Hours" height={220} />
+          <TrendChart data={s.weekly} color="#ffc83d" unit="h" name="Hours" height={220} />
         </Card>
       </div>
 
@@ -110,7 +110,7 @@ export function ProjectsPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-white">{p.title}</div>
-                      <div className="mt-0.5 text-[11px] text-slate-500">
+                      <div className="mt-0.5 text-[0.75rem] text-slate-500">
                         {PROJECT_STATUS_LABELS[p.status]} · {formatMinutes(s.minutesByProject.get(p.id) ?? 0)} logged
                       </div>
                     </div>

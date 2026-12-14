@@ -1,20 +1,98 @@
 @import 'tailwindcss';
 
+/*
+ * Blueprint theme. Instead of restyling every component, the Tailwind palette itself is
+ * remapped: slate becomes blueprint navy, indigo (the UI accent) becomes safety yellow,
+ * and the other hues become drafting colours: pencil cyan, redline coral and so on.
+ */
 @theme {
-  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+  /* Narrow technical lettering for titles and big numbers. */
+  --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
+
+  /* Near-square corners, like drafted boxes. */
+  --radius-md: 0.125rem;
+  --radius-lg: 0.1875rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+  --radius-3xl: 0.375rem;
+
+  /* Blueprint navy, deepened toward black. 950 = paper, 900 = panel fill, 100–300 = white ink. */
+  --color-slate-50: #f5f8fd;
+  --color-slate-100: #e9f0fa;
+  --color-slate-200: #d8e4f4;
+  --color-slate-300: #c0d2ea;
+  --color-slate-400: #9db6d9;
+  --color-slate-500: #7492c0;
+  --color-slate-600: #3a5f92;
+  --color-slate-700: #22416d;
+  --color-slate-800: #142a4b;
+  --color-slate-900: #0b182c;
+  --color-slate-950: #050b15;
+
+  /* Safety yellow: the UI accent and projects. */
+  --color-indigo-300: #ffdb7d;
+  --color-indigo-400: #ffc83d;
+  --color-indigo-500: #f5b40a;
+  --color-indigo-600: #d79b00;
+  --color-amber-200: #ffe9a8;
+  --color-amber-300: #ffdb7d;
+  --color-amber-400: #ffc83d;
+  --color-amber-500: #f5b40a;
+
+  /* Pencil cyan: coding challenges. */
+  --color-cyan-300: #a6e6ff;
+  --color-cyan-400: #6fd3ff;
+  --color-cyan-500: #3dbdf2;
+
+  /* Pale periwinkle: job experience. */
+  --color-sky-300: #cadcff;
+  --color-sky-400: #a8c5ff;
+  --color-sky-500: #85abf6;
+
+  /* Redline coral: networking, errors. */
+  --color-rose-300: #ffaaa3;
+  --color-rose-400: #ff7b72;
+  --color-rose-500: #ef574d;
+  --color-orange-300: #ffb38f;
+  --color-orange-400: #ff9466;
+  --color-orange-500: #f27741;
+
+  /* Mint: positive change. */
+  --color-emerald-300: #a3f0d2;
+  --color-emerald-400: #6fe3b8;
+  --color-emerald-500: #3fcf9c;
+
+  /* Lavender and pink: certifications and secondary accents. */
+  --color-violet-300: #d2c6ff;
+  --color-violet-400: #b9a8ff;
+  --color-violet-500: #9d88f5;
+  --color-fuchsia-200: #f6d0ff;
+  --color-fuchsia-300: #efb3ff;
+  --color-fuchsia-400: #e594ff;
 }
 
 @layer base {
   html {
     color-scheme: dark;
+    @media (min-width: 64rem) {
+      font-size: 112.5%;
+    }
   }
   body {
-    @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+    @apply min-h-screen bg-slate-950 text-sm text-slate-100 antialiased;
+    /* Drafting paper: fine 20px grid with a heavier line every 100px. */
     background-image:
-      radial-gradient(60rem 40rem at 10% -10%, rgb(99 102 241 / 0.12), transparent 60%),
-      radial-gradient(50rem 35rem at 100% 0%, rgb(34 211 238 / 0.08), transparent 60%);
+      linear-gradient(rgb(208 223 242 / 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(208 223 242 / 0.075) 1px, transparent 1px),
+      linear-gradient(rgb(208 223 242 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(208 223 242 / 0.03) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
     background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-indigo-400/40;
   }
   /* Tailwind v4 resets buttons to the default arrow cursor; anything clickable gets the hand. */
   button:not(:disabled),
@@ -23,26 +101,53 @@
   summary {
     cursor: pointer;
   }
-  ::selection {
-    @apply bg-indigo-500/40;
-  }
   input[type='date']::-webkit-calendar-picker-indicator {
     filter: invert(0.8);
   }
 }
 
 @layer components {
+  /*
+   * A drafted panel: thin white-ink outline on translucent navy, with corner marks in the
+   * top-left and bottom-right like crop marks on a drawing. (Named .glass from the first
+   * theme; kept so components don't change.)
+   */
   .glass {
-    @apply rounded-2xl border border-white/10 bg-slate-900/60 shadow-xl shadow-black/20 backdrop-blur-xl;
+    @apply relative rounded-none border border-slate-300/25 bg-slate-950/70;
+  }
+  .glass::before,
+  .glass::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    border-color: var(--color-slate-200);
+  }
+  .glass::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+  .glass::after {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+  /* Small uppercase technical label. */
+  .label-tech {
+    @apply font-mono text-[0.75rem] uppercase tracking-[0.12em];
   }
 }
 
-/* Pattern overlay used on project card art. */
+/* Drafting grid used on project card art. */
 .grid-pattern {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
+    linear-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 .backface-hidden {
@@ -53,7 +158,7 @@
 /* Thin scrollbars. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(71 85 105 / 0.6) transparent;
+  scrollbar-color: #22416d transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,7 +40,7 @@ export function CertificationsPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Earned" value={earned.length} icon={<BadgeCheck size={16} />} accent="text-emerald-300 bg-emerald-400/10" />
-        <StatCard label="In progress" value={inProgress.length} icon={<Hourglass size={16} />} accent="text-amber-300 bg-amber-400/10" delay={0.05} />
+        <StatCard label="In progress" value={inProgress.length} icon={<Hourglass size={16} />} accent="text-violet-300 bg-violet-400/10" delay={0.05} />
         <StatCard label="Issuers" value={new Set(certs.map((c) => c.issuer)).size} icon={<Award size={16} />} accent="text-indigo-300 bg-indigo-400/10" delay={0.1} />
         <StatCard label="Need attention" value={attention.length} icon={<AlarmClock size={16} />} accent="text-rose-300 bg-rose-400/10" hint="expired or expiring soon" delay={0.15} />
       </div>
@@ -89,14 +89,14 @@ export function CertificationsPage() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3"
                 >
-                  <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br text-[10px] font-bold text-white', ACCENT[c.accent].gradient)}>
+                  <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br text-[0.6875rem] font-bold text-white', ACCENT[c.accent].gradient)}>
                     {badgeLabel(c.issuer)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-white" title={c.name}>
                       {c.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500">
+                    <div className="mt-0.5 flex items-center gap-2 text-[0.75rem] text-slate-500">
                       <span className="truncate">{c.issuer}</span>
                       {c.status === 'in_progress' ? (
                         <span className="text-amber-300">In progress</span>

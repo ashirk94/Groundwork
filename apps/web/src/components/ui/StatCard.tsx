@@ -45,17 +45,16 @@ export function StatCard({
   delay?: number;
 }) {
   return (
-    <Card delay={delay} className="group relative overflow-hidden" whileHover={{ y: -3 }}>
-      <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/[0.03] transition-transform duration-500 group-hover:scale-150" />
+    <Card delay={delay} className="p-4 transition-colors hover:border-white/15">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400">{label}</span>
-        <span className={cn('grid h-8 w-8 place-items-center rounded-lg', accent)}>{icon}</span>
+        <span className="label-tech text-[0.6875rem] text-slate-400">{label}</span>
+        <span className={cn('grid h-7 w-7 place-items-center rounded-md', accent)}>{icon}</span>
       </div>
-      <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-3xl font-bold tracking-tight text-white tabular-nums">
+      <div className="mt-2 flex items-baseline gap-1.5">
+        <span className="font-display text-[2.125rem] font-semibold leading-none text-slate-50 tabular-nums">
           <AnimatedNumber value={value} decimals={decimals} />
         </span>
-        {suffix && <span className="text-sm text-slate-400">{suffix}</span>}
+        {suffix && <span className="font-mono text-xs text-slate-400">{suffix}</span>}
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs">
         {change != null && (

@@ -62,7 +62,7 @@ export function ProjectCard({ project, active, hours }: { project: Project; acti
         <div className="absolute bottom-4 left-5 font-mono text-5xl font-black tracking-tighter text-white/90 drop-shadow-lg" style={{ transform: 'translateZ(40px)' }}>
           {initials(project.title) || project.title.slice(0, 2)}
         </div>
-        <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+        <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1 text-[0.75rem] font-medium text-white backdrop-blur-md">
           <span className={cn('h-1.5 w-1.5 rounded-full', STATUS_DOT[project.status])} />
           {PROJECT_STATUS_LABELS[project.status]}
         </div>

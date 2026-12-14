@@ -16,11 +16,11 @@ import { byDateDesc, codingStreak, sum, weeklySeries } from '@/lib/stats';
 import { cn, DIFFICULTY_STYLE, formatDate, formatMinutes, toHours } from '@/lib/utils';
 
 const PLATFORM_COLORS: Record<Platform, string> = {
-  leetcode: '#fbbf24',
-  hackerrank: '#34d399',
-  codewars: '#fb7185',
-  codesignal: '#818cf8',
-  other: '#94a3b8',
+  leetcode: '#ffc83d',
+  hackerrank: '#6fe3b8',
+  codewars: '#ff7b72',
+  codesignal: '#ffc83d',
+  other: '#86a5cf',
 };
 
 export function CodingPage() {
@@ -70,7 +70,7 @@ export function CodingPage() {
         <StatCard label="Problems solved" value={s.solved} icon={<Trophy size={16} />} accent="text-cyan-300 bg-cyan-400/10" hint={`${challenges.length} attempts`} />
         <StatCard label="Time practicing" value={s.hours} decimals={1} suffix="h" icon={<Clock size={16} />} accent="text-sky-300 bg-sky-400/10" delay={0.05} />
         <StatCard label="Avg. per problem" value={s.avg} suffix="min" icon={<Timer size={16} />} accent="text-violet-300 bg-violet-400/10" delay={0.1} />
-        <StatCard label="Current streak" value={s.streak} suffix={s.streak === 1 ? 'day' : 'days'} icon={<Flame size={16} />} accent="text-orange-300 bg-orange-400/10" delay={0.15} />
+        <StatCard label="Current streak" value={s.streak} suffix={s.streak === 1 ? 'day' : 'days'} icon={<Flame size={16} />} accent="text-slate-100 bg-slate-100/10" delay={0.15} />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -81,14 +81,14 @@ export function CodingPage() {
             {s.byDifficulty.map((d) => (
               <div key={d.name} className="rounded-lg bg-white/[0.03] py-2">
                 <div className="text-lg font-bold tabular-nums" style={{ color: d.color }}>{d.value}</div>
-                <div className="text-[11px] text-slate-500">{d.name}</div>
+                <div className="text-[0.75rem] text-slate-500">{d.name}</div>
               </div>
             ))}
           </div>
         </Card>
         <Card className="lg:col-span-2" delay={0.15}>
           <CardHeader title="Problems solved per week" subtitle="Last 12 weeks" />
-          <TrendChart data={s.weekly} color="#22d3ee" name="Solved" height={180} />
+          <TrendChart data={s.weekly} color="#6fd3ff" name="Solved" height={180} />
           <div className="mt-4 border-t border-white/5 pt-4">
             <div className="mb-2 text-xs font-medium text-slate-400">By platform</div>
             <HorizontalBars data={s.byPlatform} height={Math.max(60, s.byPlatform.length * 36)} />
@@ -135,7 +135,7 @@ export function CodingPage() {
                 meta={`${PLATFORM_LABELS[c.platform]} · ${formatDate(c.date)}${c.topics.length ? ` · ${c.topics.join(', ')}` : ''}`}
                 right={
                   <div className="flex items-center gap-2">
-                    <span className={cn('rounded-full border px-2 py-0.5 text-[11px] font-medium', DIFFICULTY_STYLE[c.difficulty].bg, DIFFICULTY_STYLE[c.difficulty].text)}>
+                    <span className={cn('rounded-full border px-2 py-0.5 text-[0.75rem] font-medium', DIFFICULTY_STYLE[c.difficulty].bg, DIFFICULTY_STYLE[c.difficulty].text)}>
                       {DIFFICULTY_LABELS[c.difficulty]}
                     </span>
                     <span className="w-14 text-right text-xs text-slate-400 tabular-nums">{formatMinutes(c.minutes)}</span>
